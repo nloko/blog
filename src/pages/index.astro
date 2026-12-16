@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import { getPosts, postUrl, excerpt, formatDate } from '../lib/posts';
+
+const posts = await getPosts();
+const byYear = Map.groupBy(posts, (p) => p.data.date.getUTCFullYear());
+---
+
+<Base>
+  <section class="intro">
+    <p>Software, apps, and stuff. Notes from building things that go wherever you do.</p>
+  </section>
+
+  {
+    [...byYear].map(([year, list]) => (
+      <section class="year">
+        <h2>{year}</h2>
+        <ul class="post-list">
+          {list.map((post) => (
+            <li>
+              <a href={postUrl(post)}>
+                <span class="post-title">{post.data.title}</span>
+                <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+              </a>
+              <p>{excerpt(post)}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</Base>
