@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
+  base: '/blog',
   site: 'https://nloko.ca',
   trailingSlash: 'ignore',
   integrations: [sitemap()],
